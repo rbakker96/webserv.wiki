@@ -4,11 +4,14 @@
 - [Content-Length](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Length) ([RFC 7230 3.3.2](https://tools.ietf.org/html/rfc7230#section-3.3.2))
 	- The size of the resource, in decimal number of bytes.
 
+- [Content-Type](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Type)([RFC 7233 3.1.1.5](https://tools.ietf.org/html/rfc7231#section-3.1.1.5))
+	- Indicates the media type of the resource.
+
 - [Content-Language](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Language) ([RFC 7231 3.1.3.2](https://tools.ietf.org/html/rfc7231#section-3.1.3.2))
+	- Describes the human language(s) intended for the audience, so that it allows a user to differentiate according to the users' own preferred language.
 
 - [Content-Location](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Location)([RFC 7231 3.1.4.2](https://tools.ietf.org/html/rfc7231#section-3.1.4.2))
-
-- [Content-Type](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Type)([RFC 7233 3.1.1.5](https://tools.ietf.org/html/rfc7231#section-3.1.1.5))
+	- Indicates an alternate location for the returned data.
 
 ### Content negotiation
 
