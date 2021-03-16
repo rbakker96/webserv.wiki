@@ -1,4 +1,5 @@
 
+### intro
 Barebone workings of a HTTP-server
 
 The Open Systems Interconnection model (OSI model) is a conceptual model that characterizes and standardizes the communication functions of a telecommunication or computing system without regard to its underlying internal structure and technology.
@@ -14,7 +15,7 @@ HTTP/1.1 →Initially it is RFC 2616 but later replaced by RFC 7230, RFC 7231, R
 
 
 
-##Step 1: Creating a TCP server
+### Step 1: Creating a TCP server
 ![img.png](img/step1.png)
 
 ###1.1 Create the socket
@@ -43,7 +44,7 @@ return 0;
 }
 ```
 
-###1.2 Identify the socket
+### 1.2 Identify the socket
 When we talk about naming a socket, we are talking about assigning a transport address to the socket (a port number in IP networking). In sockets, this operation is called binding an address and the bind system call is used for this.
 Instead of accepting, say, a port number as a parameter, it takes a sockaddr structure whose actual format is determined on the address family (type of network) you're using.
 
@@ -68,11 +69,11 @@ char              sin_zero[8];
 ```
 
 Before calling bind, we need to fill out this structure. The three key parts we need to set are:
-#####sin_family
+- sin_family
 The address family we used when we set up the socket. In our case, it’s AF_INET.
-#####sin_port
+- sin_port
 If you’re a server, you’ll generally pick a specific number since clients will need to know a port number to connect to.
-#####sind_addr
+- sind_addr
 Since the address structure may differ based on the type of transport used, the third parameter specifies the length of that structure. This is simply sizeof(struct sockaddr_in)
 
 The code to bind a socket looks like this:
@@ -94,7 +95,7 @@ return 0;
 }
 ```
 
-###1.3 On the server, wait for an incoming connection
+### 1.3 On the server, wait for an incoming connection
 Before a client can connect to a server, the server should have a socket that is prepared to accept the connections. The listen system call tells a socket that it should be capable of accepting incoming connections:
 
     #include <sys/socket.h>
