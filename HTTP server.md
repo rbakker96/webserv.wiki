@@ -15,10 +15,10 @@ HTTP/1.1 →Initially it is RFC 2616 but later replaced by RFC 7230, RFC 7231, R
 
 
 
-### Step 1: Creating a TCP server
+## Step 1: Creating a TCP server
 ![img.png](img/step1.png)
 
-###1.1 Create the socket
+### 1.1 Create the socket
 A socket, server_fd, is created with the socket system call:
 
     int server_fd = socket(domain, type, protocol);
@@ -109,19 +109,10 @@ The syntax of accept is:
     #include <sys/socket.h>
     int accept(int socket, struct sockaddr *restrict address, socklen_t *restrict address_len);
 
+### 1.4 Send and receive messages
+
+### 1.5 Close the socket
 
 
-
-
-
-###1.4 Send and receive messages
-
-###1.5 Close the socket
-
-
-
-
-
-
-##Step 2: Teaching the HTTP protocol to our TCP server
+## Step 2: Teaching the HTTP protocol to our TCP server
 ![img.png](img/step2.png)
