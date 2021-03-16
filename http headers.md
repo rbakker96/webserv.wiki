@@ -15,21 +15,6 @@
 
 - [Accept-Language](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Accept-Language) ([RFC 7231 5.3.5](https://tools.ietf.org/html/rfc7231#section-5.3.5))
 
-
-### Conditionals
-
-- [Last-Modified](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Last-Modified) ([RFC 7232 2.2](https://tools.ietf.org/html/rfc7232#section-2.2))
-- Transfer-Encoding
-
-### Authentication
-
-- [Authorization](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/WWW-Authenticate) (RFC 7235 4.4.2)
-- [WWW-Authenticate](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Authorization) (RFC 7235 4.4.1)
-
-### Redirects
-
-- [Location](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Location)([RFC 7231 7.1.2](https://tools.ietf.org/html/rfc7231#section-7.1.2))
-
 ### Request context
 
 - [Host](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Host)([RFC 7230 5.4](https://tools.ietf.org/html/rfc7230#section-5.4))
@@ -44,6 +29,22 @@
 
 - [Server](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Server) ([RFC 7231 7.4.2](https://tools.ietf.org/html/rfc7231#section-7.4.2))
 
+### Conditionals
+
+- [Last-Modified](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Last-Modified) ([RFC 7232 2.2](https://tools.ietf.org/html/rfc7232#section-2.2))
+
+### Transfer coding
+
+- [Transfer-Encoding](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Transfer-Encoding) ([RFC 7230 3.3.1](https://tools.ietf.org/html/rfc7230#section-3.3.1))
+
+### Authentication
+
+- [Authorization](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/WWW-Authenticate) ([RFC 7235 4.4.2](https://tools.ietf.org/html/rfc7235#section-4.2))
+- [WWW-Authenticate](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Authorization) ([RFC 7235 4.4.1](https://tools.ietf.org/html/rfc7235#section-4.1))
+
+### Redirects
+
+- [Location](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Location)([RFC 7231 7.1.2](https://tools.ietf.org/html/rfc7231#section-7.1.2))
 
 ### Other
 - [Date](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Date) ([RFC 7231 7.1.1.2](https://tools.ietf.org/html/rfc7231#section-7.1.1.2))
