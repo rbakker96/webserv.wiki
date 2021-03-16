@@ -2,6 +2,7 @@
 ### Message body information
 
 - [Content-Length](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Length) ([RFC 7230 3.3.2](https://tools.ietf.org/html/rfc7230#section-3.3.2))
+	- The size of the resource, in decimal number of bytes.
 
 - [Content-Language](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Language) ([RFC 7231 3.1.3.2](https://tools.ietf.org/html/rfc7231#section-3.1.3.2))
 
