@@ -1,4 +1,3 @@
-# RFC 7230 to 7235
 
 ### HTTP headers
 
@@ -29,3 +28,5 @@
 - [WWW-Authenticate](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Authorization) (RFC 7235 4.4.1)
 
 ### Message body information
+
+- Content-Length
