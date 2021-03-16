@@ -1,4 +1,3 @@
-# HTTP server
 
 Barebone workings of a HTTP-server
 
@@ -24,7 +23,7 @@ A socket, server_fd, is created with the socket system call:
     int server_fd = socket(domain, type, protocol);
 
 All the parameters as well as the return value are integers:
-    
+
     domain
 Communication domain in which the socket should be created. TCP needs AF_INET (IP).
 
@@ -97,7 +96,7 @@ return 0;
 
 ###1.3 On the server, wait for an incoming connection
 Before a client can connect to a server, the server should have a socket that is prepared to accept the connections. The listen system call tells a socket that it should be capable of accepting incoming connections:
-    
+
     #include <sys/socket.h>
     int listen(int socket, int backlog);
 

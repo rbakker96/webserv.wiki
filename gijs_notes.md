@@ -1,1 +1,0 @@
-# gijs_notes
