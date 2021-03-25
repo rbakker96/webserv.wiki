@@ -75,22 +75,6 @@ The size, in bytes, of the structure pointed to by addr.
 ### return value:
 On succes, the file descriptor for the accepted socket is returned. On error, -1 is returned, and errno is set.
 
-## int accept(int sockfd, struct sockaddr *addr, socklen_t *addrlen)
-
-accept() extracts the first connection request on the queue of pending connections for the listening socket (sockfd), creates a new connected socket, and returns a new file descriptor referring to that socket. The newly created socket is not in the listening state. The original socket is unaffected by this call.
-
-### int sockfd:
-the listen()ing file descriptor returned by socket(). 
-
-### struct sockaddr *addr:
-A pointer to a struct sockaddr that contains the information about the destination port and IP address.
-
-### socklen_t *addrlen:
-The size, in bytes, of the structure pointed to by addr.
-
-### return value:
-On succes, the file descriptor for the accepted socket is returned. On error, -1 is returned, and errno is set.
-
 ## ssize_t send(int sockfd, const void *buf, size_t len, int flags)
 
 send() is used to transmit a message to another socket.
