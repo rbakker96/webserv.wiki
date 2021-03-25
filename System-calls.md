@@ -149,7 +149,7 @@ setsockopt() lets you manipulate options for the socket referred to by the file 
 
 ## int getsockname(int socket, struct sockaddr *restrict addres, socklen_t *restrict address_len)
 
-getsockname() Retrieves the locally-bound name of the specified socket, stores this address in the sockaddr structure pointed to by the address argument, and store the length of this address in the object pointed to by the address_len argument. It is often used to discover the port assigned to a socket after the socket has been implicitly bound to a port.
+getsockname() retrieves the locally-bound name of the specified socket, stores this address in the sockaddr structure pointed to by the address argument, and store the length of this address in the object pointed to by the address_len argument. It is often used to discover the port assigned to a socket after the socket has been implicitly bound to a port.
 
 ## int fcntl(int fd, int cmd, …)
 
