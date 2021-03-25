@@ -151,6 +151,8 @@ setsockopt() lets you manipulate options for the socket referred to by the file 
 
 getsockname() retrieves the locally-bound name of the specified socket, stores this address in the sockaddr structure pointed to by the address argument, and store the length of this address in the object pointed to by the address_len argument. It is often used to discover the port assigned to a socket after the socket has been implicitly bound to a port.
 
-## int fcntl(int fd, int cmd, …)
+## int fcntl(int fd, int cmd, ...)
 
 fcntl() performs one of the operations on the open file descriptor fd. The operation is determined by cmd. The third argument is optional, and depends on cmd. There are a lot of different possibilities, check the manpage.
+
+We can only use fcntl in this way: fcntl(fd, F_SETFL, O_NONBLOCK), any other flags are forbiddden. This sets the file descriptor to the non-blocking value.
