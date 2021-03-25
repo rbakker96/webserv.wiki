@@ -1,5 +1,3 @@
-## What is a socket?
-
 A socket is a way to speak to other programs using standard Unix file descriptors. When Unix programs do any sort of I/O, they do it by reading or writing to a file descriptor. A network connection is also a file. 
 
 How do you get this file descriptor for network communication?
