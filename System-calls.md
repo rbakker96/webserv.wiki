@@ -1,4 +1,4 @@
-# int socket(int domain, int type, int protocol)
+## int socket(int domain, int type, int protocol)
 
 socket() creates an endpoint for communication and returns a file descriptor the refers to that endpoint.
 
