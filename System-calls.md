@@ -1,81 +1,69 @@
+## Overview of socket connection
+
+[![socket-connection](https://github.com/rbakker96/webserv/wiki/System-calls/images/socket-connection.png)](https://github.com/rbakker96/webserv/wiki/System-calls)
+
 ## int socket(int domain, int type, int protocol)
 
 `socket()` creates an endpoint for communication and returns a file descriptor the refers to that endpoint.
 
-- `int domain`:
-	- What type of addresses your socket can communicate with. (`AF_INET` for IPv4 and `AF_INET6` for IPv6)
+- `int domain`: What type of addresses your socket can communicate with. (`AF_INET` for IPv4 and `AF_INET6` for IPv6)
 
-- `int type`:
-	- Specifies the communication semantics. (`SOCK_STREAM` or `SOCK_DGRAM`)
+- `int type`: Specifies the communication semantics. (`SOCK_STREAM` or `SOCK_DGRAM`)
 
-- `int protocol`:
-	- Specifies a particular protocol to be used with the socket. Normally only a single protocol exists to support a particular socket type within a given protocol family. (`0` to choose the proper protocol for the given type)
+- `int protocol`: Specifies a particular protocol to be used with the socket. Normally only a single protocol exists to support a particular socket type within a given protocol family. (`0` to choose the proper protocol for the given type)
 
-- `return value`:
-	- On success, the socket descriptor is returned. On error, -1 is returned, and errno is set.
+- `return value`: On success, the socket descriptor is returned. On error, -1 is returned, and errno is set.
 
 ## int bind(int sockfd, struct sockaddr *my_addr, int addrlen)
 
 When a socket is created, it exists in a name space, but has no address assigned to it. bind() assigns the address specified by address to the socket referred to by the file descriptor `sockfd`.
 
-- `int sockfd`:
-	- The file descriptor returned by `socket()`.
+- `int sockfd`: The file descriptor returned by `socket()`.
 
 - `struct sockaddr *my_addr`:
 	- A pointer to `a struct sockaddr` that contains information about your address, namely, port and IP address.
 	- The struct `sockaddr_in` is the same size as the struct `sockaddr`, so you can freely cast the pointer of `sockaddr_in` to `sockaddr`.
 	- We use the `sockaddr_in` for simplicity. It has 4 variables: `sin_family` (must be AF_INET), `sin_port` (port you want to use), `sin_addr` (IP address you want to use (INADDR_ANY to accept all connections to all IPs of the machine, you can also use inet_addr() to set it to a specific IP address), `sin_zero` (not mentioned by linux documentation, you can set it to zero if you want but it doesn’t do anything).
 
-- `int addrlen`:
-	- The size, in bytes, of the address structure pointed to by addr.
+- `int addrlen`: The size, in bytes, of the address structure pointed to by addr.
 
-- `return value`:
-	- On success, 0 is returned. On error, -1 is returned, and errno is set.
+- `return value`: On success, 0 is returned. On error, -1 is returned, and errno is set.
 
 ## int connect(int sockfd, struct sockaddr *serv_addr, int addrlen)
 
 The `connect()` system call connects the socket referred to by the file descriptor `sockfd` to the address specified by addr.
 
-- int sockfd:
-The file descriptor returned by socket().
+- `int sockfd`: The file descriptor returned by socket().
 
-- struct sockaddr *serv_addr:
-A pointer to a struct sockaddr that contains the information about the destination port and IP address.
+- `struct sockaddr *serv_addr`: A pointer to a struct sockaddr that contains the information about the destination port and IP address.
 
-- int addrlen:
-The size, in bytes, of the address structure pointed to by addr.
+- `int addrlen`: The size, in bytes, of the address structure pointed to by addr.
 
-- return value:
-If the connection succeeds, 0 is returned. On error, -1 is returned, and errno is set.
+- `return value`: If the connection succeeds, 0 is returned. On error, -1 is returned, and errno is set.
 
 ## int listen(int sockfd, int backlog)
 
-listen() marks the socket referred to by sockfd as a passive socket, that is, a socket that will be used to accept incoming connection requests using accept().
+listen() marks the socket referred to by `sockfd` as a passive socket, that is, a socket that will be used to accept incoming connection requests using accept().
 
-- int sockfd:
-The file descriptor returned by socket().
+- `int sockfd`: The file descriptor returned by socket().
 
-- int backlog:
-The number of connections allowed on the incoming queue. Incoming connections are going to wait in this queue until you accept() them and this is the limit on how many can queue up. If a connection request arrives when the queue is full, the client may receive an error with an indication of ECONNREFUSED.
+- `int backlog`:
+	- The number of connections allowed on the incoming queue. Incoming connections are going to wait in this queue until you accept() them and this is the limit on how many can queue up. If a connection request arrives when the queue is full, the client may receive an error with an indication of ECONNREFUSED.
 
-- return value:
-On success, 0 is returned. On error, -1 is returned, and errno is set.
+- `return value`:
+	- On success, 0 is returned. On error, -1 is returned, and errno is set.
 
 ## int accept(int sockfd, struct sockaddr *addr, socklen_t *addrlen)
 
 accept() extracts the first connection request on the queue of pending connections for the listening socket (sockfd), creates a new connected socket, and returns a new file descriptor referring to that socket. The newly created socket is not in the listening state. The original socket is unaffected by this call.
 
-- int sockfd:
-the listen()ing file descriptor returned by socket().
+- `int sockfd`: the listen()ing file descriptor returned by socket().
 
-- struct sockaddr *addr:
-A pointer to a struct sockaddr that contains the information about the destination port and IP address.
+- `struct sockaddr *addr`: A pointer to a struct sockaddr that contains the information about the destination port and IP address.
 
-- socklen_t *addrlen:
-The size, in bytes, of the structure pointed to by addr.
+- `socklen_t *addrlen`: The size, in bytes, of the structure pointed to by addr.
 
-- return value:
-On succes, the file descriptor for the accepted socket is returned. On error, -1 is returned, and errno is set.
+- `return value`: On succes, the file descriptor for the accepted socket is returned. On error, -1 is returned, and errno is set.
 
 ## ssize_t send(int sockfd, const void *buf, size_t len, int flags)
 
