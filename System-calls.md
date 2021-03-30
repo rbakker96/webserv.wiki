@@ -15,7 +15,7 @@
 
 When a socket is created, it exists in a name space, but has no address assigned to it. `bind()` assigns the address specified by address to the socket referred to by the file descriptor `sockfd`.
 
-`bind()` is used by server to associate the socket with its local address.
+**`bind()` is used by server to associate the socket with its local address.**
 
 - `int sockfd`: The file descriptor returned by `socket()`.
 
@@ -32,7 +32,7 @@ When a socket is created, it exists in a name space, but has no address assigned
 
 The `connect()` system call connects the socket referred to by the file descriptor `sockfd` to the address specified by addr.
 
-`connect()` is used by the client side to connect to a remote server address.
+**`connect()` is used by the client side to connect to a remote server address.**
 
 - `int sockfd`: The file descriptor returned by socket().
 
