@@ -32,7 +32,7 @@ There are more than two types of internet sockets, but two are the most importan
 
 ### IPv4 & IPv6
 
-- IPv4 has 32 bits and IPv6 has 128 bits. So the size difference between them is (32^2)
+- IPv4 has 32 bits and IPv6 has 128 bits. So the size difference between them is (2^96)
 
 - Loopback address (the machine currently running):
 	- IPv4: `::1`
