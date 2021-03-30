@@ -1,27 +1,27 @@
 ## int socket(int domain, int type, int protocol)
 
-socket() creates an endpoint for communication and returns a file descriptor the refers to that endpoint.
+`socket()` creates an endpoint for communication and returns a file descriptor the refers to that endpoint.
 
-### int domain: 
-What type of addresses your socket can communicate with. (AF_INET for IPv4 and AF_INET6 for IPv6)
+- `int domain`:
+	- What type of addresses your socket can communicate with. (AF_INET for IPv4 and AF_INET6 for IPv6)
 
-### int type: 
+### int type:
 Specifies the communication semantics. (SOCK_STREAM or SOCK_DGRAM)
 
-### int protocol: 
+### int protocol:
 Specifies a particular protocol to be used with the socket. Normally only a single protocol exists to support a particular socket type within a given protocol family. (0 to choose the proper protocol for the given type)
 
-### return value: 
+### return value:
 On success, the socket descriptor is returned. On error, -1 is returned, and errno is set.
 
 ## int bind(int sockfd, struct sockaddr *my_addr, int addrlen)
 
 When a socket is created, it exists in a name space, but has no address assigned to it. bind() assigns the address specified by address to the socket referred to by the file descriptor	sockfd.
 
-### int sockfd: 
+### int sockfd:
 The file descriptor returned by socket().
 
-### struct sockaddr *my_addr: 
+### struct sockaddr *my_addr:
 A pointer to a struct sockaddr that contains information about your address, namely, port and IP address. The struct sockaddr_in is the same size as the struct sockaddr, so you can freely cast the pointer of sockaddr_in to sockaddr. We use the sockaddr_in for simplicity. It has 4 variables: sin_family (must be AF_INET), sin_port (port you want to use), sin_addr (IP address you want to use (INADDR_ANY to accept all connections to all IPs of the machine, you can also use inet_addr() to set it to a specific IP address), sin_zero (not mentioned by linux documentation, you can set it to zero if you want but it doesn’t do anything).
 
 ### int addrlen:
@@ -32,7 +32,7 @@ On success, 0 is returned. On error, -1 is returned, and errno is set.
 
 ## int connect(int sockfd, struct sockaddr *serv_addr, int addrlen)
 
-The connect() system call connects the socket referred to by the file descriptor sockfd to the address specified by addr. 
+The connect() system call connects the socket referred to by the file descriptor sockfd to the address specified by addr.
 
 ### int sockfd:
 The file descriptor returned by socket().
@@ -64,7 +64,7 @@ On success, 0 is returned. On error, -1 is returned, and errno is set.
 accept() extracts the first connection request on the queue of pending connections for the listening socket (sockfd), creates a new connected socket, and returns a new file descriptor referring to that socket. The newly created socket is not in the listening state. The original socket is unaffected by this call.
 
 ### int sockfd:
-the listen()ing file descriptor returned by socket(). 
+the listen()ing file descriptor returned by socket().
 
 ### struct sockaddr *addr:
 A pointer to a struct sockaddr that contains the information about the destination port and IP address.
@@ -105,7 +105,7 @@ The socket descriptor to read from.
 ### void *buf:
 The buffer to read the information into.
 
-### size_t len: 
+### size_t len:
 The maximum length of the buffer.
 
 ### int flags:
@@ -126,7 +126,7 @@ This argument should be set to be the highest-numbered file descriptor in any of
 The file descriptors in this set are watched to see if they are ready for reading. A file descriptor is ready for reading if a read operation will not block. After select() has returned, readfds will be cleared of all file descriptors except for those that are ready for reading.
 
 ### fd_set *restrict writefds:
-The file descriptors in this set are watched to see if they are ready for writing. A file descriptor is ready for writing if a write operation will not block. Even if a file descriptor indicates as writable, a large write may still be block. After select() has returned, writefds will be cleared of all file descriptors except for those that are ready for writing. 
+The file descriptors in this set are watched to see if they are ready for writing. A file descriptor is ready for writing if a write operation will not block. Even if a file descriptor indicates as writable, a large write may still be block. After select() has returned, writefds will be cleared of all file descriptors except for those that are ready for writing.
 
 ### fd_set *restrict exceptfds:
 The file descriptors in this set are watched for ‘exceptional conditions’. After select() has returned, exceptfds will be cleared of all file desciptors except for those for which an exceptional condition has occurred.
