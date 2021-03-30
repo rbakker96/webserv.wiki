@@ -32,4 +32,28 @@ There are more than two types of internet sockets, but two are the most importan
 
 ### IPv4 & IPv6
 
-- IPv4 has 32 bits and IPv6 has 128 bits. So the size difference between them is (32 ^ 2)
+- IPv4 has 32 bits and IPv6 has 128 bits. So the size difference between them is (32^2)
+
+- Loopback address (the machine currently running):
+	- IPv4: `::1`
+	- IPv4: `127.0.0.1`
+
+### Port numbers
+
+- Stream sockets (TCP / UDP) uses bother `IP address` and `port number`.
+
+- `Port number` is a 16-bit number that is the local address for the connection. They are used to differentiate between different services on the same computer.
+
+### Byte order
+
+- `Big endian`: Numbers are stored with the big end first. `b34f` is stored as `b3` and `4f`
+- `Small endian`: Numbers are stored in reversed order. `b34f` is stored as `4f` and `b3`
+- `Network Byte Order` is stored as `big-endian`
+- Computers store numbers in `Host Byte Order`, which depends on the OS (Intel 80x86 machine is `little-endian`)
+- Solution: Always convert the numbers to `Network Byte Order` before they go out on the wire, and convert them to `Host Byte Order` as they come in off the wire
+
+### structs
+
+- A socket descriptor is an `int` type
+- Struct `addrinfo` is used to prep the socket address structures for subsequent use
+- Struct `sockaddr` holds socket address information for many types of sockets, which can be casted to struct `sockaddr_in` to be used with IPv4
