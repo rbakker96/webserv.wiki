@@ -1,3 +1,15 @@
+### Requirements on CGI-PHP
+
+- Execute CGI based on `.php` file extension
+- You won't call CGI directly use the full path as `PATH_INFO`
+- For chunked request, your server need to unchunk it and the CGI will expect `EOF` as end of the body
+- For the output of CGI, if no `content_length` is returned from the CGI, `EOF` will mean the end of the returned data
+- The program needs to call CGI with the `requested file` as first argument
+- CGI should be run in the `correct directory` for relative path file access
+- Needs to work with `php-sgi`
+- Need to set a list of `meta variables`
+
+
 ### What is CGI
 
 - `Common Gateway Interface` (CGI) is an interface specification that enables web servers to execute an external program, typically to process user requests.
@@ -32,7 +44,7 @@
 
 - .php files will stay on the server. The client is never supposed to see them, but only receives the digested HTML file.
 
-### Outdated method
+### CGI is an outdated method
 
 - CGI was the earliest common method available that allowed a Web page to be interactive. Although still in use, CGI is relatively inefficient compared to newer technologies and has largely been replaced by them.
 
@@ -44,6 +56,8 @@
 	- Each application process listens on a socket; the Web server handles an HTTP request and sends it via another protocol (FastCGI, SCGI or AJP) to the socket **only for dynamic content**, while static content are usually handled directly by the Web server.
 	- This approach needs less application processes so consumes less memory than the Web server extension approach.
 	- And unlike converting an application program to a Web server extension, FastCGI, SCGI, and AJP application programs remain independent of the Web server.
+
+- CGI-PHP
 
 ### resources:
 
