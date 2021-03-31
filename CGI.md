@@ -1,4 +1,4 @@
-### Requirements on CGI-PHP
+### Subject requirements on CGI-PHP
 
 - Execute CGI based on `.php` file extension
 - You won't call CGI directly use the full path as `PATH_INFO`
@@ -7,7 +7,25 @@
 - The program needs to call CGI with the `requested file` as first argument
 - CGI should be run in the `correct directory` for relative path file access
 - Needs to work with `php-sgi`
-- Need to set a list of `meta variables`
+- Need to set a list of `meta variables`:
+	- **AUTH_TYPE**: Authentication type
+		- Example: `$cfg['Servers'][$i]['auth_type'] = 'cookie';`
+	- **CONTENT_LENGTH**
+	- **CONTENT_TYPE**
+	- **GATEWAY_INTERFACE**
+	- **PATH_INFO**
+	- **PATH_TRANSLATED**
+	- **QUERY_STRING**
+	- **REMOTE_ADDR**
+	- **REMOTE_IDENT**
+	- **REMOTE_USER**
+	- **REQUEST_METHOD**
+	- **REQUEST_URI**
+	- **SCRIPT_NAME**
+	- **SERVER_NAME**
+	- **SERVER_PORT**
+	- **SERVER_PROTOCOL**
+	- **SERVER_SOFTWARE**
 
 
 ### What is CGI
