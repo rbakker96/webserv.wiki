@@ -8,7 +8,9 @@
 - CGI should be run in the `correct directory` for relative path file access
 - Needs to work with `php-sgi`
 - Need to set a list of `meta variables`:
-	- **AUTH_TYPE**: Authentication type
+	- **AUTH_TYPE**
+		- Identifies any mechanism used by the server to
+   authenticate the user
 		- Example: `$cfg['Servers'][$i]['auth_type'] = 'cookie';`
 	- **CONTENT_LENGTH**
 	- **CONTENT_TYPE**
@@ -75,9 +77,8 @@
 	- This approach needs less application processes so consumes less memory than the Web server extension approach.
 	- And unlike converting an application program to a Web server extension, FastCGI, SCGI, and AJP application programs remain independent of the Web server.
 
-- CGI-PHP
-
 ### resources:
 
 - [CGI wikipedia](https://en.wikipedia.org/wiki/Common_Gateway_Interface#Alternatives)
 - [Difference between Static and Dynamic Web Pages](https://www.geeksforgeeks.org/difference-between-static-and-dynamic-web-pages/)
+- [RFC 3875 - CGI](https://www.rfc-editor.org/rfc/pdfrfc/rfc3875.txt.pdf)
