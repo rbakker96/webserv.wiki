@@ -57,3 +57,7 @@ There are more than two types of internet sockets, but two are the most importan
 - A socket descriptor is an `int` type
 - Struct `addrinfo` is used to prep the socket address structures for subsequent use
 - Struct `sockaddr` holds socket address information for many types of sockets, which can be casted to struct `sockaddr_in` to be used with IPv4
+
+### blocking
+
+- To `block` means to wait there until some data receives. If you don’t want a socket to be blocking, you have to make a call to `fcntl()`
