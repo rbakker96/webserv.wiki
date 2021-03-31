@@ -8,6 +8,6 @@
 
 ### PHP process
 
-[![php-process](https://github.com/rbakker96/webserv/blob/main/images/php-process.png)](https://github.com/rbakker96/webserv/wiki)
+[![php-process](https://github.com/rbakker96/webserv/blob/main/images/php-process.png)](https://github.com/rbakker96/webserv/wiki/CGI)
 
-- The client is never supposed to see the php file. The php file will stay on the server. The client will receive the digested HTNL file in the return
+- The client is never supposed to see the php file. The php file will stay on the server. The client will receive the digested HTNL file in the return.
