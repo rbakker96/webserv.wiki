@@ -27,7 +27,7 @@ Select law (Taken from the manpage select_tut(2)):
 
 Basic overview of how to use select() in a loop:
 
-1. Add all the socket_fds to the read_fds variable with FD_SET (IMPORTANT: the set must be reinitialized before each call, so every socket should be added to read_fds every time at the beginning of the loop).
+1. Add all the socket_fds to the read_fds variable with FD_SET (IMPORTANT: the set must be reinitialized before each call to select(), so every socket fd should be added to read_fds every time before each select() call).
 2. Check all file descriptors with ISSET. In the first loop, we can only check all the sockets.
 3. If select() has noticed a request on a socket, you can use accept() to receive the first request on the queue. After you have received the request_fd, add it to the read_fds variable with FD_SET.
 4. The loop starts over, and select() again checks all the sockets + the request_fd we added to read_fds. If a socket has received a new request, it also gets added to read_fds. ISSET checks if the request_fd is ready for reading. If it is ready for reading, we can read & parse the request. When the parsing is done, we add the request_fd to write_fds with FD_SET.
