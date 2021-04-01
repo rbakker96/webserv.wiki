@@ -22,3 +22,13 @@ Select law (Taken from the manpage select_tut(2)):
 9. If the functions read(2), recv(2), write(2), and send(2) fail with errors other than those listed in 7., or one of the input functions returns 0, indicating end of file, then you should not pass that file descriptor to select() again. In the example below, I close the file descriptor immediately, and then set it to -1 to prevent it being included in a set.
 10. The timeout value must be initialized with each new call toselect(), since some operating systems modify the structure. pselect() however does not modify its timeout structure.
 11. Since select() modifies its file descriptor sets, if the call is being used in a loop, then the sets must be reinitialized before each call.
+
+------------------------------------
+
+Basic overview of how to use select() in a loop:
+
+1. Add all the socket_fds to the read_fds variable with FD_SET (IMPORTANT: the set must be reinitialized before each call, so every socket should be added to read_fds every time at the beginning of the loop).
+2. Check all file descriptors with ISSET. In the first loop, we can only check all the sockets.
+3. If select() has noticed a request on a socket, you can use accept() to receive the first request on the queue. After you have received the request_fd, add it to the read_fds variable with FD_SET.
+4. The loop starts over, and select() again checks all the sockets + the request_fd we added to read_fds. If a socket has received a new request, it also gets added to read_fds. ISSET checks if the request_fd is ready for reading. If it is ready for reading, we can read & parse the request. When the parsing is done, we add the request_fd to write_fds with FD_SET.
+5. It loops again. In this case, the request_fd is being checked if it is ready for writing. If it is ready for writing, we can start to generate the response and write in the request_fd. After the writing is done, we can close the file descriptor.
