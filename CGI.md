@@ -7,35 +7,31 @@
 - The program needs to call CGI with the `requested file` as first argument
 - CGI should be run in the `correct directory` for relative path file access
 - Needs to work with `php-sgi`
-- Need to set a list of `meta variables`:
-	- **AUTH_TYPE**
-		- Identifies any mechanism used by the server to
-   authenticate the user
-		- Example: `$cfg['Servers'][$i]['auth_type'] = 'cookie';`
-	- **CONTENT_LENGTH**
-	- **CONTENT_TYPE**
-	- **GATEWAY_INTERFACE**
-	- **PATH_INFO**
-	- **PATH_TRANSLATED**
-	- **QUERY_STRING**
-	- **REMOTE_ADDR**
-	- **REMOTE_IDENT**
-	- **REMOTE_USER**
-	- **REQUEST_METHOD**
-	- **REQUEST_URI**
-	- **SCRIPT_NAME**
-	- **SERVER_NAME**
-	- **SERVER_PORT**
-	- **SERVER_PROTOCOL**
-	- **SERVER_SOFTWARE**
-
+- Need to set a list of `meta variables`: `AUTH_TYPE`, `CONTENT_LENGTH`, `CONTENT_TYPE`, `GATEWAY_INTERFACE`, `PATH_INFO`, `PATH_TRANSLATED`, `QUERY_STRING`, `REMOTE_ADDR`, `REMOTE_IDENT`, `REMOTE_USER`, `REQUEST_METHOD`, `REQUEST_URI`, `SCRIPT_NAME`, `SERVER_NAME`, `SERVER_PORT`, `SERVER_PROTOCOL`, `SERVER_SOFTWARE`
 
 ### What is CGI
 
-- `Common Gateway Interface` (CGI) is an interface specification that enables web servers to execute an external program, typically to process user requests.
+- `Common Gateway Interface` (CGI) is an interface specification that enables web servers to execute an external program, typically to process user requests. Such programs are often written in a scripting language (such as `PERL`) and are commonly referred to as `CGI scripts`, but they may include compiled programs (such as `compiled C program`).
 
-- Such programs are often written in a scripting language and are commonly referred to as `CGI scripts`, but they may include compiled programs.
+- CGI is a set of standards that define how information is exchanged between the web server and a custom script (also called CGI programs). The current version is CGI/1.1
 
+- `CGI` allows an HTTP server and a CGI script to share responsibility for responding to client requests. The client request comprises a `Uniform Resource Identifier` (URI), a request method and various ancillary information about the request provided by the transport protocol.
+
+- The CGI defines the abstract parameters, known as `meta-variables`, which describe a client’s request. Together with a concrete programmer interface this specifies a platform-independent interface between the script and the HTTP server.
+
+- The `server` is responsible for managing connection, data transfer, transport and network issues related to the client request, whereas the `CGI script` handles the application issues, such as data access and document processing.
+
+- The whole point of CGI scripting is to create `dynamic content`. Each time the script executes, the output should be different. 
+
+- **Summary: We need to set up the HTTP server in a way that whenever a file in a certain directory is requested, the file is not sent back. Instead, it is executed as a program, and produced output from the program is sent back to your browser to display.** 
+
+### CGI mechanism
+
+- There is a subdirectory named `cgi-bin`. The server then understands that any file requested from the special `cgi-bin` directory should not simply be read and sent, but instead should be executed. **The output of the executed program is what it actually sent to the browser that requested the page.** 
+
+- The executable is generally either `a pure executable`, like the output of a C compiler, or it is a `PERL script`. PERL is an extremely popular language for CGI scripting.
+
+- CGI files will have the extension as `.cgi`, though they can be a C++ executable. 
 
 ### Difference between static and dynamic web pages
 
@@ -77,8 +73,91 @@
 	- This approach needs less application processes so consumes less memory than the Web server extension approach.
 	- And unlike converting an application program to a Web server extension, FastCGI, SCGI, and AJP application programs remain independent of the Web server.
 
+### Calling your CGI program
+
+- The easiest way is to `type in the URL of the program into your web browser`. 
+	- The URL for your CGI program is a virtual path. The actual location of the script on the Web server depends on the configuration of the server software and the type of computer being used (the server decides). 
+
+- You can also start CGI programs from 
+	- a hypertext link (e.g. `<A HREF=EF="cgi-bin/test.pl"> Click here to run a CGI program</A>`)
+	- a button on an HTML form
+	- A server-side include
+
+### NGINX configuration for PHP
+
+- Many example NGINX configurations for PHP on the web advocate passing every URI ending in `.php` to the PHP interpreter. This presents a serious security issue on most PHP setups as it may allow arbitrary code execution by third parties.
+
+> The problem section looks like this:
+
+```shell
+location ~* \.php$ {
+    fastcgi_pass backend;
+    # [...]
+}
+```
+
+- Here, every request ending in `.php` will be passed to the FastCGI backend. The issue with this is that the default PHP configuration tries to guess which file you want to execute if the full path does not lead to an actual file on the filesystem.
+
+### CGI script output
+
+- CGI scripts must adhere to standard input and output mechanism (the Interface between browser and server)
+- CGI script must send information back in the following format:
+	- `The Output Header`
+	- `A Blank Line` (must be there)
+	- `The Output Data`
+
+- `CGI output header`
+	- A browser can accept input in a variety of forms, which can call different mechanisms to display the data
+	- The output header of a CGI script must specify an output type to tell the server, and eventually browser how to proceed with the rest of the CGI output
+	- 3 forms for header types
+		- `content-type` (most popular)
+		- `location`
+		- `status`
+	- Common content types
+		- HTML: text/html
+		- Text: text/plain
+		- Gif: image/gif
+		- JPEG: image/jpeg
+		- Postscript: application/postscript
+		- MPEG: video/mpeg	
+
+### HTTP header
+
+- First line needs to be `content-type`
+- Other important headers, which are used frequently in CGI programming
+	- `Content-type`
+	- `Expires: Date`
+	- `Location: URL`
+	- `Last-modified: Date`
+	- `Content-length: N`
+	- `Set-Cookies: String`
+
+### CGI environment variables
+
+- All the CGI programs have access to the following environment variables
+
+### CGI processing
+
+- When an HTTP server receives a request for a CGI script, the server communicates to the script the details of the request. The HTTP server and a CGI script communicate in four major ways:
+
+- Environment variables The HTTP server uses environment variables to pass information about the request to the CGI script. Depending on the type of request, the environment variables may or may not contain all the information required by the script to function properly.
+- The command line The command line is only used for isindex queries. Generally, isindex queries should not be used; since the command line is used directly, they present many potential security risks.
+- Standard input For HTTP POST or PUT queries, the HTTP server communicates information to the CGI script via standard input. The amount of information written to standard input is stored in the CONTENT_LENGTH environment variable.
+- Standard output A script returns its output on standard output. The output can be a document generated by the script, or instructions to the server for retrieving the desired output.
+
+### Questions
+
+- Do we need to have a default cgi_params file like Nginx fastcgi?
+
+
 ### resources:
 
 - [CGI wikipedia](https://en.wikipedia.org/wiki/Common_Gateway_Interface#Alternatives)
 - [Difference between Static and Dynamic Web Pages](https://www.geeksforgeeks.org/difference-between-static-and-dynamic-web-pages/)
 - [RFC 3875 - CGI](https://www.rfc-editor.org/rfc/pdfrfc/rfc3875.txt.pdf)
+- [How CGI scripting works](https://computer.howstuffworks.com/cgi.htm)
+- [NGINX configuration for PHP](https://www.nginx.com/resources/wiki/start/topics/tutorials/config_pitfalls/)
+- [C++ Web Programming](https://www.tutorialspoint.com/cplusplus/cpp_web_programming.htm)
+- [Calling your CGI program](https://users.cs.cf.ac.uk/Dave.Marshall/PERL/node193.html)
+- [CGI Script Output](https://users.cs.cf.ac.uk/Dave.Marshall/PERL/node195.html#SECTION002041000000000000000)
+- [a C++ class library for writing CGI applications](https://www.gnu.org/software/cgicc/doc/index.html)
