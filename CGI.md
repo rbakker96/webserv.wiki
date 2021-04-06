@@ -42,7 +42,7 @@
 	- When a server receives a request for a web page, then the server sends the response to the client without doing any additional process.
 	- Pages will remain the same until someone changes it manually.
 
-[![static-webpage](https://github.com/rbakker96/webserv/blob/main/images/static-webpage.png)](https://github.com/rbakker96/webserv/wiki/CGI)
+[![static-webpage](https://github.com/rbakker96/webserv/wiki/images/static-webpage.png)](https://github.com/rbakker96/webserv/wiki/CGI)
 
 - `Dynamic web pages`:
 	- Written in languages such as CGI, AJAX, ASP, ASP.NET, etc.
@@ -50,11 +50,11 @@
 	- Takes more time to load than the static web page.
 	- Dynamic web pages are used where the information is changed frequently (eg, stock prices, weather info)
 
-[![dynamic-webpage](https://github.com/rbakker96/webserv/blob/main/images/dynamic-webpage.png)](https://github.com/rbakker96/webserv/wiki/CGI)
+[![dynamic-webpage](https://github.com/rbakker96/webserv/wiki/images/dynamic-webpage.png)](https://github.com/rbakker96/webserv/wiki/CGI)
 
 - `PHP process`
 
-[![php-process](https://github.com/rbakker96/webserv/blob/main/images/php-process.png)](https://github.com/rbakker96/webserv/wiki/CGI)
+[![php-process](https://github.com/rbakker96/webserv/wiki/images/php-process.png)](https://github.com/rbakker96/webserv/wiki/CGI)
 
 - `.php` files will activate php engine to process, which may or may not activate a database.
 
