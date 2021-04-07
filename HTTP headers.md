@@ -22,6 +22,50 @@ HTTP requests, and responses, share similar structure and are composed of:
 		- The simplest MIME types consists of a `type` and a `subtype`
 		- Examples: `text/plain`, `text/css`, `text/html`, `image/gif`
 
+### HTTP Request
+- **Start line**
+	- HTTP method: `GET`, `PUT`
+	- Request target:
+		- An absolute path (most common form)
+		- A complete URL (mostly used with `GET`)
+		- Authority component of a URL (only used with `CONNECT`)
+		- Asterisk form (* - used with `OPTIONS`)
+- **Headers**
+	- **Format**: a case-insensitive string followed by a colon (`:`) and a value whose structure depends upon the header. Present in a single line
+	- Many different headers can appear in request:
+		- General headers (like `Via`)
+		- Request headers (like `User-Agent`, `Accept-Type`)
+		- Representation metadata headers / entity headers (like `Content-Length`)
+
+- **Body**
+	- Not all requests have one. Requests fetching resources, like `GET`, `HEAD`, `DELETE`, or `OPTIONS`, usually don't need one. Some requests send data to the server in order to update it: as often the case with `POST` requests (containing HTML form data).
+	- Bodies are divided into two categories:
+		- Single-resource bodies
+		- Multiple-resource bodies
+
+[![http_request_headers](https://github.com/rbakker96/webserv/wiki/images/http_request_headers.png)](https://github.com/rbakker96/webserv/wiki/CGI)
+
+### HTTP Responses
+
+- **Status line**
+	- Example: `HTTP/1.1 404 Not Found`
+	- The `protocol version`, usually HTTP/1.1.
+    - A `status code`, indicating success or failure of the request. Common status codes are 200, 404, or 302
+    - A `status text`. A brief, purely informational, textual description of the status code to help a human understand the HTTP message.
+
+- **Headers**
+	- **Format**: a case-insensitive string followed by a colon (`:`) and a value whose structure depends upon the header. Present in a single line
+	- Many different headers can appear in responses
+		- General headers (like `Via`)
+		- Request headers (like `User-Agent`, `Accept-Type`)
+		- Representation metadata headers / entity headers (like `Content-Length`)
+
+[![http_response_headers](https://github.com/rbakker96/webserv/wiki/images/http_response_headers.png)](https://github.com/rbakker96/webserv/wiki/CGI)
+
+- **Body**
+	- The last part of a response is the body. Not all responses have one: responses with a status code that sufficiently answers the request without the need for corresponding payload (like `201 Created` or `204 No Content`) usually don't.
+
+## List of headers to handle
 
 ### Message body information
 
@@ -97,3 +141,4 @@ HTTP requests, and responses, share similar structure and are composed of:
 ### resource
 
 - [Mozilla HTTP headers summary](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers)
+- [HTTP messages](https://developer.mozilla.org/en-US/docs/Web/HTTP/Messages)
