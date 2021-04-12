@@ -68,27 +68,27 @@ HTTP requests, and responses, share similar structure and are composed of:
 ## Categories of different headers
 
 ### General header
-	- Date
+	- Date: `Mon, 12 Apr 2021 12:57:14 GMT`
 
 ### Request header
 	- Accept-Charset
-	- Accept-Language
-	- User-Agent
-	- Referer
-	- Host
+	- Accept-Language: `en-US,en;q=0.5`
+	- User-Agent: `Mozilla/5.0 (X11; Linux x86_64; rv:88.0) Gecko/20100101 Firefox/88.0`
+	- Referer: `https://localhost/`
+	- Host: `localhost`
 	- Authorization
 
 ### Response header
-	- Server
-	- Last-Modified
-	- Transfer-Encoding
+	- Server: `nginx/1.18.0 (Ubuntu)`
+	- Last-Modified: `Mon, 12 Apr 2021 09:49:10 GMT`
+	- Transfer-Encoding: `chunked`
 	- WWW-Authenticate
 	- Location
 	- Retry-After
 
 ### Entity header
-	- Content-Length
-	- Content-Type
+	- Content-Length: `192`
+	- Content-Type: `text/html`, `text/css`
 	- Content-Language
 	- Content-Location
 	- Allow
