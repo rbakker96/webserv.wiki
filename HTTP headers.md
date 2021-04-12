@@ -57,13 +57,42 @@ HTTP requests, and responses, share similar structure and are composed of:
 	- **Format**: a case-insensitive string followed by a colon (`:`) and a value whose structure depends upon the header. Present in a single line
 	- Many different headers can appear in responses
 		- General headers (like `Via`)
-		- Request headers (like `User-Agent`, `Accept-Type`)
+		- Response headers (like `User-Agent`, `Accept-Type`)
 		- Representation metadata headers / entity headers (like `Content-Length`)
 
 [![http_response_headers](https://github.com/rbakker96/webserv/wiki/images/http_response_headers.png)](https://github.com/rbakker96/webserv/wiki/CGI)
 
 - **Body**
 	- The last part of a response is the body. Not all responses have one: responses with a status code that sufficiently answers the request without the need for corresponding payload (like `201 Created` or `204 No Content`) usually don't.
+
+## Categories of different headers
+
+### General header
+	- Date
+
+### Request header
+	- Accept-Charset
+	- Accept-Language
+	- User-Agent
+	- Referer
+	- Host
+	- Authorization
+
+### Response header
+	- Server
+	- Last-Modified
+	- Transfer-Encoding
+	- WWW-Authenticate
+	- Location
+	- Retry-After
+
+### Entity header
+	- Content-Length
+	- Content-Type
+	- Content-Language
+	- Content-Location
+	- Allow
+
 
 ## List of headers to handle
 
@@ -120,10 +149,10 @@ HTTP requests, and responses, share similar structure and are composed of:
 
 ### Authentication
 
-- [Authorization](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/WWW-Authenticate) ([RFC 7235 4.4.2](https://tools.ietf.org/html/rfc7235#section-4.2))
+- [Authorization](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Authorization) ([RFC 7235 4.4.2](https://tools.ietf.org/html/rfc7235#section-4.2))
 	- Contains the credentials to authenticate a user-agent with a server.
 
-- [WWW-Authenticate](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Authorization) ([RFC 7235 4.4.1](https://tools.ietf.org/html/rfc7235#section-4.1))
+- [WWW-Authenticate](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/WWW-Authenticate) ([RFC 7235 4.4.1](https://tools.ietf.org/html/rfc7235#section-4.1))
 	- Defines the authentication method that should be used to access a resource.
 
 ### Redirects
