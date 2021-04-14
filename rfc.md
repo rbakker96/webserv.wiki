@@ -2,9 +2,11 @@
 
 - **Parse an HTTP message**: The normal procedure for parsing an HTTP message is to read the start-line into a structure, read each header field into a hash table by field name until the empty line, and then use the parsed data to determine if a message body is expected. If a message body has been indicated, then it is read as a stream until an amount of octets equal to the message body length is read or the connection is closed.
 
-- **ASCII**: A recipient MUST parse an HTTP message as a sequence of octets in an encoding that is a superset of US-ASCII [USASCII]. (NOT SURE IF WE NEED TO HANDLE IT)
+- **ASCII**: A recipient MUST parse an HTTP message as a sequence of octets in an encoding that is a superset of US-ASCII [USASCII]. (*NOT SURE IF WE NEED TO HANDLE IT*)
 
-- **Whitespace between start-line & first header**: A sender MUST NOT send whitespace between the start-line and the first header field. A recipient that receives whitespace between the start-line and the first header field MUST either reject the message as invalid
+- **Whitespace between start-line & first header**:
+	- A sender MUST NOT send whitespace between the start-line and the first header field.
+	- A recipient that receives whitespace between the start-line and the first header field MUST either reject the message as invalid
 
 - **HTTP message**: An HTTP message can be either a request from client to server or a response from server to client. Syntactically, the two types of message differ only in the start-line, which is either a request-line (for requests) or a status-line (for responses), and in the algorithm for determining the length of the message body
 	- `start-line = request-line / status-line`
@@ -12,8 +14,9 @@
 - **Request line**
 	- A request-line begins with a method token, followed by a single space (SP), the request-target, another single space (SP), the protocol version, and ends with CRLF.
 		- `request-line = method SP request-target SP HTTP-version CRLF`
-	- **CRLF**: The term CRLF refers to Carriage Return (ASCII 13, \r ) Line Feed (ASCII 10, \n ). ... For example: in Windows both a CR and LF are required to note the end of a line, whereas in Linux/UNIX a LF is only required. In the HTTP protocol, the CR-LF sequence is always used to terminate a line.
-	- The method token indicates the request method to be performed on the target resource. The request method is `case-sensitive`.
+	- **CRLF**:
+		- The term CRLF refers to Carriage Return (ASCII 13, \r ) Line Feed (ASCII 10, \n ). ... For example: in Windows both a CR and LF are required to note the end of a line, whereas in Linux/UNIX a LF is only required. In the HTTP protocol, the CR-LF sequence is always used to terminate a line.
+		- The method token indicates the request method to be performed on the target resource. The request method is `case-sensitive`.
 	- **Parse the request line**: Recipients typically parse the request-line into its component parts by splitting on whitespace, since no whitespace is allowed in the three components. Unfortunately, some user agents fail to properly encode or exclude whitespace found in hypertext references, resulting in those disallowed characters being sent in a request-target.
 	- **Invalid response code**:
 		- Recipients of an invalid request-line SHOULD respond with either a `400` (Bad Request) error or a `301` (Moved Permanently) redirect with the request-target properly encoded.
