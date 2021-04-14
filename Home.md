@@ -6,3 +6,4 @@ Welcome to the webserv wiki!
 - [What is a socket?](https://github.com/rbakker96/webserv/wiki/What-is-a-socket%3F)
 - [CGI](https://github.com/rbakker96/webserv/wiki/CGI)
 - [select()](https://github.com/rbakker96/webserv/wiki/Select)
+- [rfc](https://github.com/rbakker96/webserv/wiki/rfc)
