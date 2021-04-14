@@ -69,11 +69,11 @@ HTTP requests, and responses, share similar structure and are composed of:
 
 ### General header
 
-Date: `Mon, 12 Apr 2021 12:57:14 GMT`
+- Date: `Mon, 12 Apr 2021 12:57:14 GMT` (use `gettimeofday`)
 
 ### Request header
 
-- Accept-Charset
+- Accept-Charset: `broswer do not send anymore`
 - Accept-Language: `en-US,en;q=0.5`
 - User-Agent: `Mozilla/5.0 (X11; Linux x86_64; rv:88.0) Gecko/20100101 Firefox/88.0`
 - Referer: `https://localhost/`
@@ -92,7 +92,10 @@ Date: `Mon, 12 Apr 2021 12:57:14 GMT`
 ### Entity header
 
 - Content-Length: `192`
+	- Size of the entity-body (in bytes) sent to the recipient
 - Content-Type: `text/html`, `text/css`
+	- Indicate the media type of the resource
+	- In requests (POST or PUT), the client tells the server what type of data is actually sent
 - Content-Language
 - Content-Location
 - Allow
