@@ -69,6 +69,7 @@
 	- A server MUST NOT send a response containing Transfer-Encoding unless the corresponding request indicates HTTP/1.1 (or later).
 	- A server that receives a request message with a transfer coding it does not understand SHOULD respond with `501` (Not Implemented).
 	- **When receiving a chunked response, there's no Content-Length**: for the response to indicate its size. Instead, there's a Transfer-Encoding: chunked header that tells curl there's chunked data coming and then in the response body, the data comes in a series of "chunks". Every individual chunk starts with the size of that particular chunk (in hexadecimal), then a newline and then the contents of the chunk. This is repeated over and over until the end of the response, which is signalled with a zero sized chunk. The point of this response encoding is for the client to be able to figure out when the response has ended even though the server did not know the full size before it started to send it. This is usually the case when the response is dynamic and generated at the point when the request comes.
+
 	- Example:
 ```shell
 HTTP/1.1 200 OK
@@ -120,8 +121,10 @@ Host: www.example.org
 ```
 
 - **Host**
-	- The "Host" header field in a request provides the host and port information from the target URI, enabling the origin server to distinguish among resources while servicing requests for multiple host names on a single IP address.
+	- Provides the host and port information from the target URI, enabling the origin server to distinguish among resources while servicing requests for multiple host names on a single IP address.
 	- `Host = uri-host [ ":" port ]`
-	- A client MUST send a Host header field in all HTTP/1.1 request messages.
+	- **A client MUST send a Host header field in all HTTP/1.1 request messages.**
 	- Since the Host field-value is critical information for handling a request, a user agent SHOULD generate Host as the first header field following the request-line.
-	- A server MUST respond with a 400 (Bad Request) status code to any HTTP/1.1 request message that lacks a Host header field and to any request message that contains more than one Host header field or a Host header field with an invalid field-value.
+	- A server MUST respond with a 400 (Bad Request) status code to any HTTP/1.1 request message that
+		- `lacks a Host header field`
+		- and to any request message that `contains more than one Host header field` - or a Host header field with an `invalid field-value`.
