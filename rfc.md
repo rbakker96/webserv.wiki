@@ -15,8 +15,8 @@
 	- A request-line begins with a method token, followed by a single space (SP), the request-target, another single space (SP), the protocol version, and ends with CRLF.
 		- `request-line = method SP request-target SP HTTP-version CRLF`
 	- **CRLF**:
-		- The term CRLF refers to Carriage Return (ASCII 13, \r ) Line Feed (ASCII 10, \n ). ... For example: in Windows both a CR and LF are required to note the end of a line, whereas in Linux/UNIX a LF is only required. In the HTTP protocol, the CR-LF sequence is always used to terminate a line.
-		- The method token indicates the request method to be performed on the target resource. The request method is `case-sensitive`.
+		- The term CRLF refers to Carriage Return (ASCII 13, \r ) Line Feed (ASCII 10, \n ). For example: in Windows both a CR and LF are required to note the end of a line, whereas in Linux/UNIX a LF is only required. In the HTTP protocol, the CR-LF sequence is always used to terminate a line.
+	- The **method token** indicates the request method to be performed on the target resource. The request method is `case-sensitive`.
 	- **Parse the request line**: Recipients typically parse the request-line into its component parts by splitting on whitespace, since no whitespace is allowed in the three components. Unfortunately, some user agents fail to properly encode or exclude whitespace found in hypertext references, resulting in those disallowed characters being sent in a request-target.
 	- **Invalid response code**:
 		- Recipients of an invalid request-line SHOULD respond with either a `400` (Bad Request) error or a `301` (Moved Permanently) redirect with the request-target properly encoded.
@@ -37,7 +37,7 @@
 - **Field order**
 	- The order in which header fields with differing field names are received is not significant.
 	- However, it is good practice to send header fields that contain control data first, such as Host on requests and Date on responses, so that implementations can decide when not to handle a message as early as possible.
-	- A server MUST NOT apply a request to the target resource until the entire request header section is received, since later header fields might include conditionals, authentication credentials, or deliberately misleading duplicate header fields that would impact request processing.
+	- **A server MUST NOT apply a request to the target resource until the entire request header section is received**, since later header fields might include conditionals, authentication credentials, or deliberately misleading duplicate header fields that would impact request processing.
 	- **Duplicated header fields**: A sender MUST NOT generate multiple header fields with the same field name in a message unless either the entire field value for that header field is defined as a comma-separated list [i.e., #(values)] or the header field is a well-known exception, such as `Set-Cookie`
 
 - **Field parsing**
@@ -114,8 +114,10 @@ Network\r\n
 		- `origin-form = absolute-path [ "?" query ]`
 	- If the target URI’s path component is empty, the client MUST send "/" as the path within the origin-form of request-target. - A Host header field is also sent
 	- Example: `http://www.example.org/where?q=now`
-		- GET /where?q=now HTTP/1.1
-		- Host: www.example.org
+```shell
+GET /where?q=now HTTP/1.1
+Host: www.example.org
+```
 
 - **Host**
 	- The "Host" header field in a request provides the host and port information from the target URI, enabling the origin server to distinguish among resources while servicing requests for multiple host names on a single IP address.
