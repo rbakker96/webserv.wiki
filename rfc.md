@@ -127,4 +127,5 @@ Host: www.example.org
 	- Since the Host field-value is critical information for handling a request, a user agent SHOULD generate Host as the first header field following the request-line.
 	- A server MUST respond with a 400 (Bad Request) status code to any HTTP/1.1 request message that
 		- `lacks a Host header field`
-		- and to any request message that `contains more than one Host header field` - or a Host header field with an `invalid field-value`.
+		- and to any request message that `contains more than one Host header field`
+		- or a Host header field with an `invalid field-value`.
