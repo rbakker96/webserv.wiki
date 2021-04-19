@@ -65,61 +65,14 @@
 
 ### **Request method**
 
-- It indicates the purpose for which the client has made this request
+- It **indicates the purpose** for which the client has made this request
 and what is expected by the client as a successful result
-- The method token is case-sensitive
-
-+---------+-------------------------------------------------+-------+
-| Method | Description
-| Sec. |
-+---------+-------------------------------------------------+-------+
-| GET
-| Transfer a current representation of the target | 4.3.1 |
-|
-| resource.
-|
-|
-| HEAD
-| Same as GET, but only transfer the status line | 4.3.2 |
-|
-| and header section.
-|
-|
-| POST
-| Perform resource-specific processing on the
-| 4.3.3 |
-|
-| request payload.
-|
-|
-| PUT
-| Replace all current representations of the
-| 4.3.4 |
-|
-| target resource with the request payload.
-|
-|
-| DELETE | Remove all current representations of the
-| 4.3.5 |
-|
-| target resource.
-|
-|
-| CONNECT | Establish a tunnel to the server identified by | 4.3.6 |
-|
-| the target resource.
-|
-|
-| OPTIONS | Describe the communication options for the
-| 4.3.7 |
-|
-| target resource.
-|
-|
-| TRACE
-| Perform a message loop-back test along the path | 4.3.8 |
-|
-| to the target resource.
-|
-|
-+---------+-------------------------------------------------+-------+
+- The method token is `case-sensitive`
+- **GET**: Transfer a current representation of the target
+- **HEAD**: Same as GET, but only transfer the status line and header section.
+- **POST**: Perform resource-specific processing on the request payload.
+- **PUT**: Replace all current representations of the target resource with the request payload.
+- **DELETE**: Remove all current representations of the target resource.
+- **CONNECT**: Establish a tunnel to the server identified by the target resource.
+- **OPTIONS**: Describe the communication options for the target resource.
+- TRACE: Perform a message loop-back test along the path to the target resource.
