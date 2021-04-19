@@ -1,5 +1,20 @@
 ### RFC 7230: Message Syntax and Routing
 
+- **Uniform Resource Identifiers**
+	- Uniform Resource Identifiers (URIs) are used throughout HTTP as the means for identifying resources. URI references are used to target requests, indicate redirects, and define relationships.
+	- `http-URI = "http:" "//" authority path-abempty [ "?" query ] [ "#" fragment ]`
+	- The origin server for an "http" URI is identified by the `authority component`, which includes a host identifier and optional TCP port
+	- The `hierarchical path` component and `optional query` component serve as an identifier for a potential target resource within that origin server’s name space. The `optional fragment` component allows for indirect identification of a secondary resource, independent of the URI scheme
+	- A sender MUST NOT generate an "http" URI with an `empty host identifier`. A recipient that processes such a URI reference MUST reject it as invalid.
+	- If the host identifier is provided as an `IP address`, the origin server is the listener (if any) on the indicated TCP port at that IP address. If host is a `registered name`, the registered name is an indirect identifier for use with a name resolution service, such as DNS, to find an address for that origin server. If the port subcomponent is empty or not given, `TCP port 80` (the reserved port for WWW services) is the default.
+	- Although HTTP is independent of the transport protocol, the "http" scheme is specific to `TCP-based` services because the name delegation process depends on TCP for establishing authority. 
+	- For example, the following three URIs are equivalent:
+		- `http://example.com:80/~smith/home.html`
+		- `http://EXAMPLE.com/%7Esmith/home.html`
+		- `http://EXAMPLE.com:/%7esmith/home.html`
+	- Difference between URI and URL: **All URLs are URIs, but not all URIs are URLs**. More see the [link](https://danielmiessler.com/study/difference-between-uri-url/#:~:text=The%20terms%20%E2%80%9CURI%E2%80%9D%20and%20%E2%80%9C,as%20HTTPs%20%2C%20FTP%20%2C%20etc.)
+
+
 - **Parse an HTTP message**: The normal procedure for parsing an HTTP message is to read the start-line into a structure, read each header field into a hash table by field name until the empty line, and then use the parsed data to determine if a message body is expected. If a message body has been indicated, then it is read as a stream until an amount of octets equal to the message body length is read or the connection is closed.
 
 - **ASCII**: A recipient MUST parse an HTTP message as a sequence of octets in an encoding that is a superset of US-ASCII [USASCII]. (*NOT SURE IF WE NEED TO HANDLE IT*)
