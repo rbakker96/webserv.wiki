@@ -1,15 +1,15 @@
-### **HTTP semantics include**
+## **HTTP semantics include**
 - the intentions defined by each request method (`GET`, `HEAD`, `POST`, `PUT`, `DELETE`, `CONNECT`, `OPeTIONS`, `TRACE`)
 - extensions to those semantics that might be described in request header fields (`Accept-Charset`, `Accept-Language`, `Referrer`, `User-Agent`)
 - the meaning of status codes to indicate a machine-readable response (`Informational 1xx`, `Successful 2xx`, `Redirection 3xx`, `Client Error 4xx`, `Server Error 5xx`)
 - and the meaning of other control data and resource metadata that might be given in response header fields (`Location`, `Retry-After`, `Allow`, `Server`)
 
-### **Resources**
+## **Resources**
 - The target of an HTTP request is called a `resource`.  HTTP does not limit the nature of a resource; it merely defines an interface that might be used to interact with resources. Each resource is identified by a Uniform Resource Identifier (URI)
 - One design goal of HTTP is to **separate resource identification from request semantics**, which is made possible by vesting the request semantics in the request method and a few request-modifying header fields.
 - If there is a conflict between the method semantics and any semantic implied by the URI itself, **the method semantics take precedence**.
 
-### **Pepresentation**
+## **Pepresentation**
 - For the purposes of HTTP, a "representation" is information that is intended to **reflect a past, current, or desired state of a given resource**, in a format that can be readily communicated via the protocol, and that consists of a set of representation metadata and a potentially unbounded stream of representation data.
 - An origin server might be provided with, or be capable of generating, multiple representations that are each intended to reflect the current state of a target resource.
 - **When a message includes a payload body**, the representation header fields describe how to interpret the representation data enclosed in the payload body.
@@ -63,11 +63,12 @@
 - The Content-Location header indicates an alternate location for the returned data. The principal use is to indicate the URL of a resource transmitted as the result of content negotiation.
 - [Mozilla doc](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Location)
 
-### **Request method**
+## **Request method**
 
 - It **indicates the purpose** for which the client has made this request
 and what is expected by the client as a successful result
 - The method token is `case-sensitive`
+- All general-purpose servers MUST support the methods `GET` and `HEAD`.
 - **GET**: Transfer a current representation of the target
 - **HEAD**: Same as GET, but only transfer the status line and header section.
 - **POST**: Perform resource-specific processing on the request payload.
@@ -75,4 +76,78 @@ and what is expected by the client as a successful result
 - **DELETE**: Remove all current representations of the target resource.
 - **CONNECT**: Establish a tunnel to the server identified by the target resource.
 - **OPTIONS**: Describe the communication options for the target resource.
-- TRACE: Perform a message loop-back test along the path to the target resource.
+- **TRACE**: Perform a message loop-back test along the path to the target resource.
+
+### GET
+
+- The GET method requests transfer of a current selected representation for the target resource.
+- Only the origin server needs to know how each of its resource identifiers corresponds to an implementation
+
+### HEAD
+
+- The HEAD method is identical to GET except that the server MUST NOT send a message body in the response (i.e., the response terminates at the end of the header section).
+- **The server SHOULD send the same header fields in response to a HEAD request** as it would have sent if the request had been a GET, except that the payload header fields MAY be omitted.
+
+### POST
+
+- The POST method requests that the target resource process the representation enclosed in the request according to the resource’s own specific semantics.
+- Examples:
+	- Providing a block of data, such as the fields entered into an HTML form, to a data-handling process;
+	- Posting a message to a bulletin board, newsgroup, mailing list, blog, or similar group of articles;
+	- Creating a new resource that has yet to be identified by the origin server;
+	- Appending data to a resource’s existing representation(s)
+
+- An origin server indicates response semantics by choosing **an appropriate status code** depending on the result of processing the POST request; almost all of the status codes defined by this specification might be received in a response to POST (the exceptions being 206 (Partial Content), 304 (Not Modified), and 416 (Range Not Satisfiable)).
+
+- If one or more resources has been created on the origin server as a result of successfully processing a POST request, the origin server SHOULD send a 201 (Created) response containing a `Location` header field that provides an identifier for the primary resource created and a representation that describes the status of the request while referring to the new resource(s).
+
+## Content negotiation
+
+- Header fields are sent by a user agent to engage in proactive negotiation of the response content, including `Accept-Charset`, `Accept-Language`
+- The preferences sent in these fields apply to any content in the response, including representations of the target resource, representations of error or processing status, and potentially even the miscellaneous text strings that might appear within the protocol.
+
+### Accept-Charset
+
+- The "Accept-Charset" header field can be sent by a user agent to **indicate what charsets are acceptable** in textual response content.
+- This field allows user agents capable of understanding more comprehensive or special-purpose charsets to signal that capability to an origin server that is capable of representing information in those charsets.
+- The special value "*", if present in the Accept-Charset field, matches every charset that is not mentioned elsewhere in the Accept-Charset field. If no "*" is present in an Accept-Charset field, then any charsets not explicitly mentioned in the field are considered "not acceptable" to the client.
+- A request without any Accept-Charset header field implies that the user agent will accept any charset in response.
+- If an Accept-Charset header field is present in a request and none of the available representations for the response has a charset that is listed as acceptable, the origin server can either honor the header field, by sending a 406 (Not Acceptable) response, or `disregard the header field by treating the resource as if it is not subject to content negotiation`.
+
+### Accept-Language
+
+- The "Accept-Language" header field can be used by user agents to indicate the set of natural languages that are preferred in the response.
+- Each language-range can be given an associated quality value representing an estimate of the user’s preference for the languages specified by that range
+- Example: `Accept-Language: da, en-gb;q=0.8, en;q=0.7` -> "I prefer Danish, but will accept British English and other types of English". (no value is the same as q=1)
+- A request without any Accept-Language header field implies that the user agent will accept any language in response.
+- If the header field is present in a request and none of the available representations for the response have a matching language tag, the origin server can either `disregard the header field by treating the response` as if it is not subject to content negotiation or honor the header field by sending a 406 (Not Acceptable) response. However, the latter is not encouraged, as doing so can prevent users from accessing content that they might be able to use (with translation software, for example).
+
+## Request Context
+- The following request header fields provide additional information about the request context, including information about the user, user agent, and resource behind the request: `User-Agent`, `Referer`
+
+### Referer
+- The "Referer" header field allows the user agent to specify a URI reference for the resource from which the target URI was obtained.
+- A user agent MUST NOT include the `fragment` and `userinfo` components of the URI reference, if any, when generating the Referer field value.
+- For example, the client firstly visits `https://studies.cs.helsinki.fi/exampleapp/`, it sends back the `html` file, which contains `<img src='kuva.png' />`. The browser will send a request with `Referer: https://studies.cs.helsinki.fi/exampleapp/` and a request header `GET /exampleapp/kuva.png HTTP/2`
+- Another example with HTTP/1.1, when the client firstly visits `https://localhost/` with `GET / HTTP/1.1`, the server returns `text/html` file. The browser will send a request with `Referer: https://localhost/` with `GET /style.css HTTP/1.1`
+
+### User-Agent
+- The "User-Agent" header field contains information about the user
+agent originating the request
+- A user agent SHOULD send a User-Agent field in each request
+unless specifically configured not to do so.
+- By convention, the product identifiers are listed in decreasing order of their significance for identifying the user agent software.
+
+## Response status codes
+
+- The status-code element is a `three-digit integer code` giving the
+result of the attempt to understand and satisfy the request.
+
+- The first digit of the status-code defines the class of response.
+	- 1xx (Informational): The request was received, continuing process
+	- 2xx (Successful): The request was successfully received, understood, and accepted
+	- 3xx (Redirection): Further action needs to be taken in order to complete the request
+	- 4xx (Client Error): The request contains bad syntax or cannot be fulfilled
+	- 5xx (Server Error): The server failed to fulfill an apparently valid request
+
+[![response_code](https://github.com/rbakker96/webserv/wiki/images/response_code.png)](https://github.com/rbakker96/webserv/wiki/CGI)

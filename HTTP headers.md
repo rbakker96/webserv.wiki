@@ -22,6 +22,41 @@ HTTP requests, and responses, share similar structure and are composed of:
 		- The simplest MIME types consists of a `type` and a `subtype`
 		- Examples: `text/plain`, `text/css`, `text/html`, `image/gif`
 
+## Categories of different headers
+
+### General header
+
+- Date: `Mon, 12 Apr 2021 12:57:14 GMT` (use `gettimeofday`)
+
+### Request header
+
+- Accept-Charset: `broswer do not send anymore`
+- Accept-Language: `en-US,en;q=0.5`
+- User-Agent: `Mozilla/5.0 (X11; Linux x86_64; rv:88.0) Gecko/20100101 Firefox/88.0`
+- Referer: `https://localhost/`
+- Host: `localhost`
+- Authorization
+
+### Response header
+
+- Server: `nginx/1.18.0 (Ubuntu)`
+- Last-Modified: `Mon, 12 Apr 2021 09:49:10 GMT`
+- Transfer-Encoding: `chunked`
+- WWW-Authenticate
+- Location
+- Retry-After
+
+### Entity header
+
+- Content-Length: `192`
+	- Size of the entity-body (in bytes) sent to the recipient
+- Content-Type: `text/html`, `text/css`
+	- Indicate the media type of the resource
+	- In requests (POST or PUT), the client tells the server what type of data is actually sent
+- Content-Language
+- Content-Location
+- Allow
+
 ### HTTP Request
 - **Start line**
 	- HTTP method: `GET`, `PUT`
@@ -64,41 +99,6 @@ HTTP requests, and responses, share similar structure and are composed of:
 
 - **Body**
 	- The last part of a response is the body. Not all responses have one: responses with a status code that sufficiently answers the request without the need for corresponding payload (like `201 Created` or `204 No Content`) usually don't.
-
-## Categories of different headers
-
-### General header
-
-- Date: `Mon, 12 Apr 2021 12:57:14 GMT` (use `gettimeofday`)
-
-### Request header
-
-- Accept-Charset: `broswer do not send anymore`
-- Accept-Language: `en-US,en;q=0.5`
-- User-Agent: `Mozilla/5.0 (X11; Linux x86_64; rv:88.0) Gecko/20100101 Firefox/88.0`
-- Referer: `https://localhost/`
-- Host: `localhost`
-- Authorization
-
-### Response header
-
-- Server: `nginx/1.18.0 (Ubuntu)`
-- Last-Modified: `Mon, 12 Apr 2021 09:49:10 GMT`
-- Transfer-Encoding: `chunked`
-- WWW-Authenticate
-- Location
-- Retry-After
-
-### Entity header
-
-- Content-Length: `192`
-	- Size of the entity-body (in bytes) sent to the recipient
-- Content-Type: `text/html`, `text/css`
-	- Indicate the media type of the resource
-	- In requests (POST or PUT), the client tells the server what type of data is actually sent
-- Content-Language
-- Content-Location
-- Allow
 
 ## List of headers to handle
 
