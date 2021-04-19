@@ -14,7 +14,7 @@ Welcome to the webserv wiki!
 
 - [HTTP headers](https://github.com/rbakker96/webserv/wiki/http-headers)
 - [RFC 7230: Message Syntax and Routing](https://github.com/rbakker96/webserv/wiki/RFC-7230:-Message-Syntax-and-Routing)
-- [rfc7231 semantics_content](https://github.com/rbakker96/webserv/wiki/rfc7231_semantics_content)
+- [RFC 7231: Semantics and Content](https://github.com/rbakker96/webserv/wiki/RFC-7231:-Semantics-and-Content)
 
 ### CGI
 
