@@ -1,5 +1,4 @@
-### **HTTP semantics**
-HTTP semantics include
+### **HTTP semantics include**
 - the intentions defined by each request method (`GET`, `HEAD`, `POST`, `PUT`, `DELETE`, `CONNECT`, `OPTIONS`, `TRACE`)
 - extensions to those semantics that might be described in request header fields (`Accept-Charset`, `Accept-Language`, `Referrer`, `User-Agent`)
 - the meaning of status codes to indicate a machine-readable response (`Informational 1xx`, `Successful 2xx`, `Redirection 3xx`, `Client Error 4xx`, `Server Error 5xx`)
