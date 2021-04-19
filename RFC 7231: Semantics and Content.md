@@ -180,4 +180,11 @@ result of the attempt to understand and satisfy the request.
 
 ### Location
 
-- used in some responses to refer to a specific resource in relation to the response
+- Used in some responses to refer to a specific resource in relation to the response. The type of relationship is defined by the combination of request method and status code semantics.
+- Syntax: `Location = URI-reference`
+- For `201 (Created)` responses, the `Location` value refers to the primary resource created by the request.
+- For ``3xx (Redirection)` responses, the `Location` value refers to the preferred target resource for automatically redirecting the request.
+
+> location header in 302 response
+
+[![location_302](https://github.com/rbakker96/webserv/wiki/images/location_302.png)](https://github.com/rbakker96/webserv/wiki/CGI)
