@@ -1,5 +1,5 @@
 ### **HTTP semantics include**
-- the intentions defined by each request method (`GET`, `HEAD`, `POST`, `PUT`, `DELETE`, `CONNECT`, `OPTIONS`, `TRACE`)
+- the intentions defined by each request method (`GET`, `HEAD`, `POST`, `PUT`, `DELETE`, `CONNECT`, `OPeTIONS`, `TRACE`)
 - extensions to those semantics that might be described in request header fields (`Accept-Charset`, `Accept-Language`, `Referrer`, `User-Agent`)
 - the meaning of status codes to indicate a machine-readable response (`Informational 1xx`, `Successful 2xx`, `Redirection 3xx`, `Client Error 4xx`, `Server Error 5xx`)
 - and the meaning of other control data and resource metadata that might be given in response header fields (`Location`, `Retry-After`, `Allow`, `Server`)
@@ -18,18 +18,18 @@
 		- `Content-Language`
 		- `Content-Location`
 
-### **HEADER: Content-Type**
-- `Content-Type` indicates the `media type` of the associated representation: either the representation enclosed in the message payload or the selected representation, as determined by the message semantics. The indicated media type defines both the `data format` and how that data is intended to `be processed` by a recipient
+### **Content-Type**
+- `Content-Type` indicates the `media type` of the associated representation
 - **media type**
 	- Each type has its own set of possible subtypes, and a MIME type always has both a type and a subtype. An example is: `Content-Type: text/html`
 	- `media-type` can also contain parameter (`name=value` pairs), as in `Content-Type: text/html;charset=utf-8`. HTTP uses charset names to indicate or negotiate the character encoding scheme of a textual representation. The type, subtype, and parameter name tokens are case-insensitive. The quoted and unquoted values are equivalent.
 	- The following examples are equivalent, but the first one is preferred for consistency
-			- text/html;charset=utf-8
-			- text/html;charset=UTF-8
-			- Text/HTML;Charset="utf-8"
-			- text/html; charset="utf-8"
-- **A sender that generates a message containing a payload body SHOULD generate a Content-Type header field in that message** unless the intended media type of the enclosed representation is unknown to the sender. If a Content-Type header field is not present, the recipient MAY either assume a media type of `"application/octet-stream"` or examine the data to determine its type.
-- **Browsers use the MIME type, not the file extension, to determine how to process a URL, so it's important that web servers send the correct MIME type in the response's Content-Type header.**
+		- `text/html;charset=utf-8`
+		- `text/html;charset=UTF-8`
+		- `Text/HTML;Charset="utf-8"`
+		- `text/html; charset="utf-8"`
+- **Browsers use the MIME type, not the file extension, to determine how to process a URL**, so it's important that web servers send the correct MIME type in the response's Content-Type header.
+- **A sender that generates a message containing a payload body SHOULD generate a Content-Type header field in that message** unless the intended media type of the enclosed representation is unknown to the sender.
 - Important MIME types for web developers
 	- `application/octet-stream`: default for binary files
 	- `text/plain`: default for textual files
@@ -41,9 +41,9 @@
 	- `application/x-www-form-urlencoded`: the keys and values are encoded in key-value tuples separated by '&', with a '=' between the key and the value.
 - [Mozilla doc](https://developer.mozilla.org/en-US/docs/Web/HTTP/Basics_of_HTTP/MIME_types)
 
-### **HEADER: Content-Language**
-- The `"Content-Language"` header field describes the natural language(s) of the intended audience for the representation. The Content-Language header is used to **specify the intended audience of the page**, and can indicate that this is more than one language. `Content-Language: de, en`. If no Content-Language is specified, the default is that the content is intended for all language audiences.
--  **Language tag**: A sequence of one or more case-insensitive subtags, each separated by a hyphen character ("-", %x2D). Whitespace is not allowed within a language tag.  Example tags include: `fr`, `en-US`
+### **Content-Language**
+- The `Content-Language` header is used to **specify the intended audience of the page**, and can indicate that this is more than one language. `Content-Language: de, en`. If no Content-Language is specified, the default is that the content is intended for all language audiences.
+-  **Language tag**: A sequence of one or more case-insensitive subtags, each separated by a hyphen character ("-", %x2D). Whitespace is not allowed within a language tag. Example tags include: `fr`, `en-US`
 	- For example, if `"Content-Language: de-DE"` is set, it says that the document is intended for German language speakers (however, it doesn't indicate the document is written in German).
 	- Content-Language MAY be applied to any media type -- it is not limited to textual documents.
 	- Examples:
@@ -53,12 +53,73 @@
 - Difference between `Content-Language`	& `Accept-Language`:
 	- `Content-Language` describes the language that a particular piece of content is intended for.
 	- `Accept-Language` is the list of languages that a user agent wants content in.
-	- Content-Language describes content and Accept-Language conveys a preference.
-- For example, you will typically find a Content-language header in the HTTP metadata when a server holds more than one version of a resource, each in a different language. If the server uses information it has about you to automatically select a particular language version ('content negotiation'), the language version selected will be identified in the HTTP header.
+	- `Content-Language` describes content and `Accept-Language` conveys a preference.
+- You will typically find a Content-language header in the HTTP metadata when a server holds more than one version of a resource, each in a different language. If the server uses information it has about you to automatically select a particular language version (`content negotiation`), the language version selected will be identified in the HTTP header.
 - Since you should always use a language attribute on the html tag (`<html lang="en">`), and the language attribute always overrides the HTTP header information. The HTTP header should be used **only to provide metadata about the intended audience of the document as a whole**, and the language attribute on the html tag should be used to declare the default language of the content.
 - [HTTP headers, meta elements and language information](https://www.w3.org/International/questions/qa-http-and-lang)
 - [Mozilla doc](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Language)
 
-### **HEADER: Content-Location**
+### **Content-Location**
 - The Content-Location header indicates an alternate location for the returned data. The principal use is to indicate the URL of a resource transmitted as the result of content negotiation.
 - [Mozilla doc](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Location)
+
+### **Request method**
+
+- It indicates the purpose for which the client has made this request
+and what is expected by the client as a successful result
+- The method token is case-sensitive
+
++---------+-------------------------------------------------+-------+
+| Method | Description
+| Sec. |
++---------+-------------------------------------------------+-------+
+| GET
+| Transfer a current representation of the target | 4.3.1 |
+|
+| resource.
+|
+|
+| HEAD
+| Same as GET, but only transfer the status line | 4.3.2 |
+|
+| and header section.
+|
+|
+| POST
+| Perform resource-specific processing on the
+| 4.3.3 |
+|
+| request payload.
+|
+|
+| PUT
+| Replace all current representations of the
+| 4.3.4 |
+|
+| target resource with the request payload.
+|
+|
+| DELETE | Remove all current representations of the
+| 4.3.5 |
+|
+| target resource.
+|
+|
+| CONNECT | Establish a tunnel to the server identified by | 4.3.6 |
+|
+| the target resource.
+|
+|
+| OPTIONS | Describe the communication options for the
+| 4.3.7 |
+|
+| target resource.
+|
+|
+| TRACE
+| Perform a message loop-back test along the path | 4.3.8 |
+|
+| to the target resource.
+|
+|
++---------+-------------------------------------------------+-------+
