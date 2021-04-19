@@ -146,8 +146,37 @@ result of the attempt to understand and satisfy the request.
 - The first digit of the status-code defines the class of response.
 	- 1xx (Informational): The request was received, continuing process
 	- 2xx (Successful): The request was successfully received, understood, and accepted
+		- `200 OK`: success with all request methods
+		- `201 Created`: indicates that the request has been fulfilled and has resulted in one or more new resources being created. When a `Location` header is created in the response, or with `POST` request
 	- 3xx (Redirection): Further action needs to be taken in order to complete the request
+		- `301 Moved Permanently`: The server SHOULD generate a Location header field in the response containing a preferred URI reference for the new permanent URI.
+		- `302 Found`: indicates that the target resource resides temporarily under a different URI. The server SHOULD generate a Location header field in the response containing a URI reference for the different URI.
 	- 4xx (Client Error): The request contains bad syntax or cannot be fulfilled
+		- `400 Bad Request`: indicates that the server cannot or will not process the request due to something that is perceived to be a client error
+		- `403 Forbidden`: the server understood the request but refuses to authorize it
+		- `404 Not Found`: the origin server did not find a current representation for the target resource or is not willing to disclose that one exists.
+		- `405 Method Not Allowed`: the method received in the request-line is known by the origin server but not supported by the target resource.
+		- `406 Not Acceptable`: the target resource does not have a current representation that would be acceptable to the user agent (content negotiation headers). The server SHOULD generate a payload containing a list of available representation characteristics and corresponding resource identifiers from which the user or user agent can choose the one most appropriate.
+		- `408 Request Timeout`: the server did not receive a complete request message within the time that it was prepared to wait
+		- `414 URI Too Long`: the server is refusing to service the request because the request-target is longer than the server is willing to interpret
+		- `415 Unsupported Media Type`: the origin server is refusing to service the request because the payload is in a format not supported by this method on the target resource.
 	- 5xx (Server Error): The server failed to fulfill an apparently valid request
+		- `500 Internal Server Error`: the server encountered an unexpected condition that prevented it from fulfilling the request.
+		- `502 Bad Gateway`
+		- `504 Gateway Timeout`
+		- `505 HTTP Version Not Supported`
 
+> overview of common response code
 [![response_code](https://github.com/rbakker96/webserv/wiki/images/response_code.png)](https://github.com/rbakker96/webserv/wiki/CGI)
+
+## Control data (response header fields)
+
+- These response headers supply control data that supplements the status code, directs caching, or instructs the client where to go next, including `Date`, `Location`, `Allow`, `Retry-After`
+
+### Date
+
+- Example: `Date: Tue, 15 Nov 1994 08:12:31 GMT`
+
+### Location
+
+- used in some responses to refer to a specific resource in relation to the response
