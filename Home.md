@@ -13,7 +13,7 @@ Welcome to the webserv wiki!
 ### headers
 
 - [HTTP headers](https://github.com/rbakker96/webserv/wiki/http-headers)
-- [rfc7230 message_syntax](https://github.com/rbakker96/webserv/wiki/rfc7230_message_syntax)
+- [RFC 7230: Message Syntax and Routing](https://github.com/rbakker96/webserv/wiki/RFC-7230:-Message-Syntax-and-Routing)
 - [rfc7231 semantics_content](https://github.com/rbakker96/webserv/wiki/rfc7231_semantics_content)
 
 ### CGI

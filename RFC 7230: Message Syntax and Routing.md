@@ -1,5 +1,3 @@
-### RFC 7230: Message Syntax and Routing
-
 - **Uniform Resource Identifiers**
 	- Uniform Resource Identifiers (URIs) are used throughout HTTP as the means for identifying resources. URI references are used to target requests, indicate redirects, and define relationships.
 	- `http-URI = "http:" "//" authority path-abempty [ "?" query ] [ "#" fragment ]`
@@ -7,7 +5,7 @@
 	- The `hierarchical path` component and `optional query` component serve as an identifier for a potential target resource within that origin server’s name space. The `optional fragment` component allows for indirect identification of a secondary resource, independent of the URI scheme
 	- A sender MUST NOT generate an "http" URI with an `empty host identifier`. A recipient that processes such a URI reference MUST reject it as invalid.
 	- If the host identifier is provided as an `IP address`, the origin server is the listener (if any) on the indicated TCP port at that IP address. If host is a `registered name`, the registered name is an indirect identifier for use with a name resolution service, such as DNS, to find an address for that origin server. If the port subcomponent is empty or not given, `TCP port 80` (the reserved port for WWW services) is the default.
-	- Although HTTP is independent of the transport protocol, the "http" scheme is specific to `TCP-based` services because the name delegation process depends on TCP for establishing authority. 
+	- Although HTTP is independent of the transport protocol, the "http" scheme is specific to `TCP-based` services because the name delegation process depends on TCP for establishing authority.
 	- For example, the following three URIs are equivalent:
 		- `http://example.com:80/~smith/home.html`
 		- `http://EXAMPLE.com/%7Esmith/home.html`
