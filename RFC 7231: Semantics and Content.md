@@ -167,6 +167,7 @@ result of the attempt to understand and satisfy the request.
 		- `505 HTTP Version Not Supported`
 
 > overview of common response code
+
 [![response_code](https://github.com/rbakker96/webserv/wiki/images/response_code.png)](https://github.com/rbakker96/webserv/wiki/CGI)
 
 ## Control data (response header fields)
