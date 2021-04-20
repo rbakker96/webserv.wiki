@@ -186,6 +186,9 @@ result of the attempt to understand and satisfy the request.
 - Syntax: `Location = URI-reference`
 - For `201 (Created)` responses, the `Location` value refers to the primary resource created by the request.
 - For ``3xx (Redirection)` responses, the `Location` value refers to the preferred target resource for automatically redirecting the request.
+- The Location response header indicates the URL to redirect a page to. It only provides a meaning when served with a 3xx (redirection) or 201 (created) status response.
+- Responses with these status codes should send a Location header: 303, 307, 308, 301, 302.
+- In case of resource creation, it indicates the URL to the newly created resource.
 
 > location header in 302 response
 
