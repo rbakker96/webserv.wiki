@@ -195,15 +195,9 @@ result of the attempt to understand and satisfy the request.
 
 - The value of this field can be either an HTTP-date or a number of seconds to delay after the response is received.
 
-Retry-After = HTTP-date / delay-seconds
+- Syntax: Retry-After = HTTP-date / delay-seconds
 
-A delay-seconds value is a non-negative decimal integer, representing time in seconds.
+- A delay-seconds value is a non-negative decimal integer, representing time in seconds.
 
-delay-seconds  = 1*DIGIT
-
-Two examples of its use are
-
-Retry-After: Fri, 31 Dec 1999 23:59:59 GMT
-Retry-After: 120
-
-In the latter example, the delay is 2 minutes.
+- Example 1: Retry-After: Fri, 31 Dec 1999 23:59:59 GMT
+- Example 2: Retry-After: 120
