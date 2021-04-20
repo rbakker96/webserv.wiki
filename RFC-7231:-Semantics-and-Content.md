@@ -212,13 +212,13 @@ result of the attempt to understand and satisfy the request.
 ## Response context
 - These headers contain more information about the target resource for potential use in later requests.
 
-- Allow:
+### Allow:
 
 - The "Allow" header field lists the set of methods advertised as supported by the target resource. The purpose of this field is strictly to inform the recipient of valid request methods associated with the resource.
 
 - The actual set of allowed methods is defined by the origin server at the time of each request.  An origin server MUST generate an Allow field in a 405 (Method Not Allowed) response and MAY do so in any other response.  An empty Allow field value indicates that the resource allows no methods, which might occur in a 405 response if the resource has been temporarily disabled by configuration.
 
-- Server:
+### Server:
 
 - The "Server" header field contains information about the software used by the origin server to handle the request, which is often used by clients to help identify the scope of reported interoperability problems, to work around or tailor requests to avoid particular server limitations, and for analytics regarding server or operating system use. An origin server MAY generate a Server field in its responses.
 
