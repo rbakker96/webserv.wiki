@@ -61,6 +61,8 @@
 
 ### **Content-Location**
 - The Content-Location header indicates an alternate location for the returned data. The principal use is to indicate the URL of a resource transmitted as the result of content negotiation.
+- An example of the use of this header: Let's say that a site's API returns data in JSON, and XML, and the URL is: https://example.com/documents/foo. Depending on the request's Accept header, it can return different URLs for Content-Location: for example https://example.com/documents/foo.json, or https://example.com/documents/foo.xml
+- If you create a new blog post through a website's API, then the Content-Location specifies where the post is.
 - [Mozilla doc](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Location)
 
 ## **Request method**
