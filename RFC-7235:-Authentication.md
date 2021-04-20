@@ -32,7 +32,8 @@ If the request included authentication credentials, then the 401 response indica
 
 - Headers:
 
-WWW-Authenticate (Response header)
+**WWW-Authenticate (Response header)**
+
 The "WWW-Authenticate" header field indicates the authentication scheme(s) and parameters applicable to the target resource.
 
 WWW-Authenticate = 1#challenge
@@ -45,7 +46,8 @@ WWW-Authenticate: Newauth realm="apps", type=1, title="Login to \"apps\"", Basic
 
 This header field contains two challenges: one for the "Newauth" scheme, and another one for the "Basic" scheme.
 
-Authorization (Request header)
+**Authorization (Request header)**
+
 The Authorization header field allows a user agent to authenticate itself with an origin server -- usually, but not necessarily, after receiving a 401 (Unauthorized) response.
 Its value consists of credentials containing the authentication information of the user agent for the realm of the resource being requested.
 
