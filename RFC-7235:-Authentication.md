@@ -22,17 +22,17 @@ credentials = auth-scheme [ 1*SP (Space) ( token68 / #auth-param ) ]
 
 Upon receipt of a request for a protected resource that omits credentials, contains invalid credentials (e.g., a bad password) or partial credentials (e.g., when the authentication scheme requires more than one round trip), an origin server SHOULD send a 401 (Unauthorized) response that contains a WWW-Authenticate header field with at least one (possibly new) challenge applicable to the requested resource.
 
-- Status codes:
+**Status codes:**
 
-A server that receives valid credentials that are not adequate to gain access ought to respond with the 403 (Forbidden) status code.
+- A server that receives valid credentials that are not adequate to gain access ought to respond with the 403 (Forbidden) status code.
 
-The 401 (Unauthorized) status code indicates that the request has not been applied because it lacks valid authentication credentials for the target resource. The server generating a 401 response MUST send a WWW-Authenticate header field containing at least one challenge applicable to the target resource.
+- The 401 (Unauthorized) status code indicates that the request has not been applied because it lacks valid authentication credentials for the target resource. The server generating a 401 response MUST send a WWW-Authenticate header field containing at least one challenge applicable to the target resource.
 
-If the request included authentication credentials, then the 401 response indicates that authorization has been refused for those credentials. The user agent MAY repeat the request with a new or replaced Authorization header field. If the 401 response contains the same challenge as the prior response, and the user agent has already attempted authentication at least once, then the user agent SHOULD present the enclosed representation to the user, since it usually contains relevant diagnostic information.
+- If the request included authentication credentials, then the 401 response indicates that authorization has been refused for those credentials. The user agent MAY repeat the request with a new or replaced Authorization header field. If the 401 response contains the same challenge as the prior response, and the user agent has already attempted authentication at least once, then the user agent SHOULD present the enclosed representation to the user, since it usually contains relevant diagnostic information.
 
-- Headers:
+**Headers:**
 
-**WWW-Authenticate (Response header)**
+- WWW-Authenticate (Response header)
 
 The "WWW-Authenticate" header field indicates the authentication scheme(s) and parameters applicable to the target resource.
 
@@ -46,7 +46,7 @@ WWW-Authenticate: Newauth realm="apps", type=1, title="Login to \"apps\"", Basic
 
 This header field contains two challenges: one for the "Newauth" scheme, and another one for the "Basic" scheme.
 
-**Authorization (Request header)**
+- Authorization (Request header)
 
 The Authorization header field allows a user agent to authenticate itself with an origin server -- usually, but not necessarily, after receiving a 401 (Unauthorized) response.
 Its value consists of credentials containing the authentication information of the user agent for the realm of the resource being requested.
