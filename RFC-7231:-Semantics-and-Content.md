@@ -201,3 +201,25 @@ result of the attempt to understand and satisfy the request.
 
 - Example 1: Retry-After: Fri, 31 Dec 1999 23:59:59 GMT
 - Example 2: Retry-After: 120
+
+## Validator header fields
+
+- Validator header fields convey metadata about the selected representation. In responses to safe requests, validator fields describe the selected representation chosen by the origin server while handling the response. RFC 7232 (Last-Modified header) contains more information.
+
+## Authentication challenges
+- Authentication challenges indicate what mechanisms are available for the client to provide authentication credentials in future requests. RFC 7235 (WWW-Authenticate header) contains more information.
+
+## Response context
+- These headers contain more information about the target resource for potential use in later requests.
+
+- Allow:
+
+- The "Allow" header field lists the set of methods advertised as supported by the target resource. The purpose of this field is strictly to inform the recipient of valid request methods associated with the resource.
+
+- The actual set of allowed methods is defined by the origin server at the time of each request.  An origin server MUST generate an Allow field in a 405 (Method Not Allowed) response and MAY do so in any other response.  An empty Allow field value indicates that the resource allows no methods, which might occur in a 405 response if the resource has been temporarily disabled by configuration.
+
+- Server:
+
+- The "Server" header field contains information about the software used by the origin server to handle the request, which is often used by clients to help identify the scope of reported interoperability problems, to work around or tailor requests to avoid particular server limitations, and for analytics regarding server or operating system use. An origin server MAY generate a Server field in its responses.
+
+- An origin server SHOULD NOT generate a Server field containing needlessly fine-grained detail and SHOULD limit the addition of subproducts by third parties. Overly long and detailed Server field values increase response latency and potentially reveal internal implementation details that might make it (slightly) easier for attackers to find and exploit known security holes.
