@@ -14,6 +14,7 @@
 - [HTTP headers](https://github.com/rbakker96/webserv/wiki/http-headers)
 - [RFC 7230: Message Syntax and Routing](https://github.com/rbakker96/webserv/wiki/RFC-7230:-Message-Syntax-and-Routing)
 - [RFC 7231: Semantics and Content](https://github.com/rbakker96/webserv/wiki/RFC-7231:-Semantics-and-Content)
+- [RFC 7232: Conditional Requests](https://github.com/rbakker96/webserv/wiki/RFC-7232:-Conditional-Requests)
 
 ### CGI
 
